@@ -1,0 +1,753 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "windtunnel"
+version = "0.1.0"
+description = "Framework for repeatable testing and comparison of trading strategies, including parameter sweeps and optimisation."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.4",
+    "platformdirs>=4",
+    "pyarrow>=26.0",
+    "statsmodels>=0.15",
+]
+
+[project.optional-dependencies]
+# The yfinance importer (windtunnel.importers.yfinance, #68).
+yfinance = ["exchange_calendars>=4.13", "pandas>=3.1", "yfinance>=1.8"]
+# The report module (windtunnel.report, #177).
+report = ["matplotlib>=3.11", "pandas>=3.1", "quantstats>=0.0.86"]
+
+[dependency-groups]
+dev = [
+    "windtunnel[yfinance]",
+    "windtunnel[report]",
+    "import-linter>=2.16",
+    "mypy>=2.4",
+    "pandas-stubs>=3.1",
+    "pre-commit>=4.6",
+    "pyarrow-stubs>=20.0",
+    "pytest>=9.1",
+    "ruff>=0.17",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "C4", "RET", "PTH", "N", "RUF", "DTZ"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "scripts/tests"]
+pythonpath = ["scripts"]
+markers = [
+    "yfinance_live: downloads a real yfinance response; skipped unless --yfinance-live",
+]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+
+[tool.jupytext]
+notebook_metadata_filter = "-all"
+cell_metadata_filter = "-all"
+
+[tool.importlinter]
+root_packages = ["windtunnel", "tests", "demos"]
+include_external_packages = true
+
+# The contracts below are the single source of docs/architecture.md
+# (scripts/architecture_graph.py). Every top-level package of ADR 0008 must appear in the
+# forbidden lists; the script's check fails otherwise.
+
+# ADR 0008 dependency table, row kernel.
+[[tool.importlinter.contracts]]
+name = "kernel imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.kernel"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row snapshot.
+[[tool.importlinter.contracts]]
+name = "snapshot imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.snapshot"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row importers.
+[[tool.importlinter.contracts]]
+name = "importers imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.importers"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row strategy_interface.
+[[tool.importlinter.contracts]]
+name = "strategy_interface imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.strategy_interface"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row decision_pipeline.
+[[tool.importlinter.contracts]]
+name = "decision_pipeline imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.decision_pipeline"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row order_management.
+[[tool.importlinter.contracts]]
+name = "order_management imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.order_management"]
+forbidden_modules = [
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.decision_pipeline",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row engine.
+[[tool.importlinter.contracts]]
+name = "engine imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.engine"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.importers",
+    "windtunnel.decision_pipeline",
+    "windtunnel.backends",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row backends.
+[[tool.importlinter.contracts]]
+name = "backends imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.backends"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.importers",
+    "windtunnel.decision_pipeline",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row portfolio_accounting.
+[[tool.importlinter.contracts]]
+name = "portfolio_accounting imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.portfolio_accounting"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row cost_model.
+[[tool.importlinter.contracts]]
+name = "cost_model imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.cost_model"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row intent_pnl.
+[[tool.importlinter.contracts]]
+name = "intent_pnl imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.intent_pnl"]
+forbidden_modules = [
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row run.
+[[tool.importlinter.contracts]]
+name = "run imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.run"]
+forbidden_modules = [
+    "windtunnel.importers",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row persistence.
+[[tool.importlinter.contracts]]
+name = "persistence imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.persistence"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row analysis.
+[[tool.importlinter.contracts]]
+name = "analysis imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.analysis"]
+forbidden_modules = [
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row report.
+[[tool.importlinter.contracts]]
+name = "report imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.report"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.experiments",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008 dependency table, row experiments.
+[[tool.importlinter.contracts]]
+name = "experiments imports only its allowed packages"
+type = "forbidden"
+source_modules = ["windtunnel.experiments"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+allow_indirect_imports = true
+
+# ADR 0008: component kind strategy; also forbids imports between component kinds.
+[[tool.importlinter.contracts]]
+name = "components.strategy imports only its interface packages and the kernel"
+type = "forbidden"
+source_modules = ["windtunnel.components.strategy"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components.portfolio_construction",
+    "windtunnel.components.risk_manager",
+    "windtunnel.components.commission",
+    "windtunnel.components.borrow",
+    "windtunnel.components.slippage",
+]
+allow_indirect_imports = true
+
+# ADR 0008: component kind portfolio_construction; also forbids imports between component kinds.
+[[tool.importlinter.contracts]]
+name = "components.portfolio_construction imports only its interface packages and the kernel"
+type = "forbidden"
+source_modules = ["windtunnel.components.portfolio_construction"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components.strategy",
+    "windtunnel.components.risk_manager",
+    "windtunnel.components.commission",
+    "windtunnel.components.borrow",
+    "windtunnel.components.slippage",
+]
+allow_indirect_imports = true
+
+# ADR 0008: component kind risk_manager; also forbids imports between component kinds.
+[[tool.importlinter.contracts]]
+name = "components.risk_manager imports only its interface packages and the kernel"
+type = "forbidden"
+source_modules = ["windtunnel.components.risk_manager"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components.strategy",
+    "windtunnel.components.portfolio_construction",
+    "windtunnel.components.commission",
+    "windtunnel.components.borrow",
+    "windtunnel.components.slippage",
+]
+allow_indirect_imports = true
+
+# ADR 0008: component kind commission; also forbids imports between component kinds.
+[[tool.importlinter.contracts]]
+name = "components.commission imports only its interface packages and the kernel"
+type = "forbidden"
+source_modules = ["windtunnel.components.commission"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components.strategy",
+    "windtunnel.components.portfolio_construction",
+    "windtunnel.components.risk_manager",
+    "windtunnel.components.borrow",
+    "windtunnel.components.slippage",
+]
+allow_indirect_imports = true
+
+# ADR 0008: component kind borrow; also forbids imports between component kinds.
+[[tool.importlinter.contracts]]
+name = "components.borrow imports only its interface packages and the kernel"
+type = "forbidden"
+source_modules = ["windtunnel.components.borrow"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components.strategy",
+    "windtunnel.components.portfolio_construction",
+    "windtunnel.components.risk_manager",
+    "windtunnel.components.commission",
+    "windtunnel.components.slippage",
+]
+allow_indirect_imports = true
+
+# ADR 0008: component kind slippage; also forbids imports between component kinds.
+[[tool.importlinter.contracts]]
+name = "components.slippage imports only its interface packages and the kernel"
+type = "forbidden"
+source_modules = ["windtunnel.components.slippage"]
+forbidden_modules = [
+    "windtunnel.intent_pnl",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components.strategy",
+    "windtunnel.components.portfolio_construction",
+    "windtunnel.components.risk_manager",
+    "windtunnel.components.commission",
+    "windtunnel.components.borrow",
+]
+allow_indirect_imports = true
+
+# ADR 0008: the framework never imports windtunnel.components.
+[[tool.importlinter.contracts]]
+name = "the framework never imports components"
+type = "forbidden"
+source_modules = [
+    "windtunnel.kernel",
+    "windtunnel.snapshot",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.intent_pnl",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+]
+forbidden_modules = ["windtunnel.components"]
+allow_indirect_imports = true
+
+# ADR 0008 (#68): no windtunnel package imports windtunnel.importers; tests, demos and
+# scripts may.
+[[tool.importlinter.contracts]]
+name = "no windtunnel package imports importers"
+type = "forbidden"
+source_modules = [
+    "windtunnel.kernel",
+    "windtunnel.snapshot",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.intent_pnl",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+forbidden_modules = ["windtunnel.importers"]
+allow_indirect_imports = true
+
+# ADR 0008 (#68): only windtunnel.importers imports the source and calendar libraries of
+# the optional extra. tests/test_import_contracts.py shows that this contract fails on a
+# forbidden import.
+[[tool.importlinter.contracts]]
+name = "only importers imports yfinance and exchange_calendars"
+type = "forbidden"
+source_modules = [
+    "windtunnel.kernel",
+    "windtunnel.snapshot",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.intent_pnl",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.report",
+    "windtunnel.components",
+]
+forbidden_modules = ["yfinance", "exchange_calendars"]
+allow_indirect_imports = true
+
+# ADR 0008 (#177): no windtunnel package imports windtunnel.report; tests, demos and
+# scripts may.
+[[tool.importlinter.contracts]]
+name = "no windtunnel package imports report"
+type = "forbidden"
+source_modules = [
+    "windtunnel.kernel",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.intent_pnl",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.components",
+]
+forbidden_modules = ["windtunnel.report"]
+allow_indirect_imports = true
+
+# ADR 0008 (#177, D1): only windtunnel.report imports quantstats, the library exclusive to
+# the optional extra `report`; QuantStats importing yfinance is indirect.
+# tests/test_import_contracts.py shows that this contract fails on a forbidden import.
+[[tool.importlinter.contracts]]
+name = "only report imports quantstats"
+type = "forbidden"
+source_modules = [
+    "windtunnel.kernel",
+    "windtunnel.snapshot",
+    "windtunnel.importers",
+    "windtunnel.strategy_interface",
+    "windtunnel.decision_pipeline",
+    "windtunnel.order_management",
+    "windtunnel.engine",
+    "windtunnel.backends",
+    "windtunnel.portfolio_accounting",
+    "windtunnel.cost_model",
+    "windtunnel.intent_pnl",
+    "windtunnel.run",
+    "windtunnel.persistence",
+    "windtunnel.analysis",
+    "windtunnel.experiments",
+    "windtunnel.components",
+]
+forbidden_modules = ["quantstats"]
+allow_indirect_imports = true
+
+# ADR 0008: backends are independent of each other. The wildcard matches every
+# windtunnel.backends.<name>, so a second backend is covered without a config change.
+[[tool.importlinter.contracts]]
+name = "backends are independent of each other"
+type = "independence"
+modules = ["windtunnel.backends.*"]
+
+# ADR 0007, Test components: tests.components has no runtime dependency on pytest and
+# none on test cases or fixtures in tests/. tests/test_import_contracts.py shows that
+# this contract fails on a forbidden import.
+[[tool.importlinter.contracts]]
+name = "test components import neither pytest nor the rest of tests"
+type = "forbidden"
+source_modules = ["tests.components"]
+forbidden_modules = ["pytest", "tests.*"]
+allow_indirect_imports = true
+
+# #84, decision 6: demos import only the public windtunnel API, i.e. what a top-level
+# package exports in its __init__; the wildcard forbids every module below one.
+# tests/test_import_contracts.py shows that both demo contracts fail on a forbidden import.
+[[tool.importlinter.contracts]]
+name = "demos import only the public windtunnel API"
+type = "forbidden"
+source_modules = ["demos"]
+forbidden_modules = ["windtunnel.*.*"]
+allow_indirect_imports = true
+
+# #84, decision 6: windtunnel never imports from demos.
+[[tool.importlinter.contracts]]
+name = "windtunnel never imports demos"
+type = "forbidden"
+source_modules = ["windtunnel"]
+forbidden_modules = ["demos"]
+allow_indirect_imports = true
